@@ -4,6 +4,8 @@ Linux software isn't built with battery efficiency on hybrid GPU setups in mind.
 
 The result: significantly faster battery drain, and many apps load slowly because they won't open until the DGPU wakes up, which can take a moment every time you launch one.
 
+![Meme](meme.png)
+
 I set out to find out **when and why the DGPU wakes up, and whether we can fix it.** The answer is **yes**.
 
 ---
