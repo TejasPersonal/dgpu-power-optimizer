@@ -12,14 +12,14 @@ I set out to find out **when and why the DGPU wakes up, and whether we can fix i
 
 ## 🖥️ Test Setup
 
-| | |
-|---|---|
-| **Integrated GPU** | Intel Arc Graphics |
-| **Dedicated GPU** | Nvidia RTX 4060 |
-| **Vulkan support** | Both |
-| **Distro** | CachyOS (Arch-based) |
-| **Desktop** | COSMIC (Wayland) |
-| **switcherooctl** | Not active during testing |
+|                    |                           |
+| ------------------ | ------------------------- |
+| **Integrated GPU** | Intel Arc Graphics        |
+| **Dedicated GPU**  | Nvidia RTX 4060           |
+| **Vulkan support** | Both                      |
+| **Distro**         | CachyOS (Arch-based)      |
+| **Desktop**        | COSMIC (Wayland)          |
+| **switcherooctl**  | Not active during testing |
 
 ---
 
@@ -65,11 +65,11 @@ This checks every second:
 
 **Apps that probe/wake the GPU momentarily:**
 
-| App | When | Cause |
-|---|---|---|
-| Firefox | First video played in a session | EGL |
-| Most GNOME apps | Startup | Vulkan |
-| Zed (code editor) | Startup | Vulkan |
+| App               | When                            | Cause  |
+| ----------------- | ------------------------------- | ------ |
+| Firefox           | First video played in a session | EGL    |
+| Most GNOME apps   | Startup                         | Vulkan |
+| Zed (code editor) | Startup                         | Vulkan |
 
 > Generally, if a program has probed your DGPU once, it will wake it **again at exit** while "cleaning up".
 
@@ -80,19 +80,19 @@ This checks every second:
 
 **Apps that use the DGPU to decode/encode video:**
 
-*(GStreamer is a multimedia framework widely used as the base for video players.)*
+_(GStreamer is a multimedia framework widely used as the base for video players.)_
 
-| App | When | Cause |
-|---|---|---|
-| mpv | Config contains `hwdec=auto` | mpv |
-| GStreamer-based players | Always | GStreamer decoder/encoder rank precedence |
+| App                     | When                         | Cause                                     |
+| ----------------------- | ---------------------------- | ----------------------------------------- |
+| mpv                     | Config contains `hwdec=auto` | mpv                                       |
+| GStreamer-based players | Always                       | GStreamer decoder/encoder rank precedence |
 
 **Apps that initialize the DGPU and leave it awake, unused:**
 
-| App | When | Cause |
-|---|---|---|
-| mpv | Config contains `hwdec=auto`, even after the Vulkan and codec issues were resolved and processing was happening on the iGPU | mpv |
-| GStreamer-based players | Multiple VAAPI drivers installed, even with processing on the iGPU after setting codec rankings to favor integrated | The optional `libva-nvidia-driver` |
+| App                     | When                                                                                                                        | Cause                              |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| mpv                     | Config contains `hwdec=auto`, even after the Vulkan and codec issues were resolved and processing was happening on the iGPU | mpv                                |
+| GStreamer-based players | Multiple VAAPI drivers installed, even with processing on the iGPU after setting codec rankings to favor integrated         | The optional `libva-nvidia-driver` |
 
 ---
 
@@ -146,6 +146,6 @@ Many system/resource monitoring tools **continuously probe the DGPU**, keeping i
 
 ## 🔍 Different Hardware?
 
-Systems with different GPUs need different settings, packages, and solutions. You can use the suspended-status poller to see when your DGPU wakes up, then use AI to find the *why* and the solution. You most likely won't need entirely new solutions, just alternative settings to mine, which is manageable.
+Systems with different GPUs need different settings, packages, and solutions. You can use the suspended-status poller to see when your DGPU wakes up, then use AI to find the _why_ and the solution. You most likely won't need entirely new solutions, just alternative settings to mine, which is manageable.
 
 If you have a setup similar to mine, I'm pretty confident this will cover the majority of issues.
